@@ -1,0 +1,16 @@
+# UIComposer Site Configuration
+title = "Hexaredecimal"
+tagline = "Simply passionate about creating and transforming interfaces!"
+favicon = "uploads/images/logo.svg"
+site_url = "http://localhost:8080"
+admin_user = "Gama Sibusiso"
+admin_email = ""
+home_slug = "_index"
+default_layout = "default"
+<<<<<<< HEAD
+global_css = "assets/css/site.css"
+global_js = "assets/js/site.js"
+=======
+global_css = "assets/css/highlight.css,assets/css/site.css"
+global_js = "assets/js/highlight.min.js,assets/js/code-highlight.js,assets/js/site.js"
+>>>>>>> b791646 (Publish site update)

@@ -1,0 +1,25 @@
+{
+  "name": "twitter-profile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A personal, Twitter-style profile and microblog made with WebComposer.",
+  "scripts": {
+    "build:highlight": "node scripts/build-highlight.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hexaredecimal/hexaredecimal.github.io.git"
+  },
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/hexaredecimal/hexaredecimal.github.io/issues"
+  },
+  "homepage": "https://github.com/hexaredecimal/hexaredecimal.github.io#readme",
+  "type": "commonjs",
+  "dependencies": {
+    "highlight.js": "^11.13.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

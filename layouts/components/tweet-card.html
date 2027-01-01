@@ -1,0 +1,23 @@
+<li class="tweet" data-slug="{{ slug }}">
+{{ for profile in collections.profile }}
+<img class="tweet-avatar" src="{{ .Prefix }}{{ profile.avatar }}" alt="{{ profile.name }}">
+<div class="info">
+<div class="tweet-head">
+<a class="tweet-author" href="{{ post_url }}"><strong>{{ profile.name }}</strong></a>
+<span class="tweet-handle">@{{ profile.handle }}</span>
+<span class="tweet-dot">&middot;</span>
+<time class="tweet-date" datetime="{{ date }}">{{ date_display }}</time>
+</div>
+<h3 class="tweet-title"><a href="{{ post_url }}">{{ title }}</a></h3>
+<p class="tweet-text">{{ excerpt }}</p>
+<div class="tweet-media" hidden></div>
+<template class="tweet-raw" data-prefix="{{ .Prefix }}">{{ content }}</template>
+<div class="actions">
+<a class="action-read" href="{{ post_url }}"><img src="{{ .Prefix }}uploads/images/comments.svg" alt="">Read article</a>
+{{ if category }}<span class="tweet-category">{{ category }}</span>{{ end }}
+</div>
+{{< component "tweet-actions" slug="{{ slug }}" title="{{ title }}" post_url="{{ post_url }}" >}}
+</div>
+{{ end }}
+</li>
+{{< component "media-player" src="" >}}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Hexaredecimal</title>
+  <link>http://localhost:8080/</link>
+  <description>Simply passionate about creating and transforming interfaces!</description>
+  <language>en-us</language>
+  <item>
+    <title>Happy New Year</title>
+    <link>http://localhost:8080/posts/happy-new-year.html</link>
+    <guid isPermaLink="true">http://localhost:8080/posts/happy-new-year.html</guid>
+    <pubDate>2027-01-01</pubDate>
+    <category>Articles</category>
+    <description>Its a new day, in a new year and I am writing this intoxicated as f**ck. People usually write resolutions for the year ahead. Well, I'm person and here are my resolutions: - Land customers for Solaris Software - Make R100K - Buy a cheap second hand car [Please god, I pray so hard] - Build your small house - Get a permanent girlfriend - Glang becomes a self hosted compiler. I hope these are not too crazy. They are archivable with luck and skill, and I fully belive that 2027 has way more instore for me that I expect. I hope the first one to actually manifest is the "permanent girlfriend". I long for change, not change from within, I have done that. I belive I need to learn more about love and fully emerse myself in an externally influenced experience. I have dated a few women here and there but I always get bored, or maybe a little bit too impatient. 95% of the time I simply termate my relations with them for dumb reasons. This time I would like to resolve issues instead of a termination. I would like to finish a milestone with the person of my heart's content. I love for them to be embedded into my life and become the center of everything. Is this too crazy for a 25 year old? Crazy or not, this year is my year! I'm coming for this list.</description>
+  </item>
+  <item>
+    <title>Making music</title>
+    <link>http://localhost:8080/posts/making-music.html</link>
+    <guid isPermaLink="true">http://localhost:8080/posts/making-music.html</guid>
+    <pubDate>2026-12-28</pubDate>
+    <category>Articles</category>
+    <description>Since the 4th grade I have been farcinated by the idea of making my own music. This was over 12 years ago. We used to bother the local music producer by visiting his studio and asking to record for free. One day he gave us a copy of cubase 4 and FL Studio 10 and told us to figure it out. We used those programs religiously for years, until they made sense. I have spent more time creating music than any other hobby I have. Music production carried most of my childhood and shaped my logical and creative sides of the brain. Here is a snippet of my latest creation. I called it Elevators because it sounds like modern elevator music. I really like it, I hope you do too. I made Elevators after returning home from univesity. I bought a cheap R4000 laptop and I installed FL Studio, friends gave me starter packs and kits. I found myself bored and I thought of elevator music and how it is similar to the WII theme song. I then opened FL Studio and created a beat in this style. I spiced it up with modern elements such as an 808 bass and an electric guitar. The result is Elevators.</description>
+  </item>
+  <item>
+    <title>Tagged unions in Glang: errors without the friction</title>
+    <link>http://localhost:8080/posts/tagged-unions-in-glang.html</link>
+    <guid isPermaLink="true">http://localhost:8080/posts/tagged-unions-in-glang.html</guid>
+    <pubDate>2026-12-26</pubDate>
+    <category>Articles</category>
+    <description>Glang treats failure as a value: tagged unions let a function return either a result or the reason it failed, and matching on it keeps both paths in view. Here is how unions, std::Result and std::Option fit together.</description>
+  </item>
+  <item>
+    <title>Welcome</title>
+    <link>http://localhost:8080/posts/hello-world.html</link>
+    <guid isPermaLink="true">http://localhost:8080/posts/hello-world.html</guid>
+    <pubDate>2026-12-22</pubDate>
+    <category>Articles</category>
+    <description>Welcome to my blog.</description>
+  </item>
+</channel>
+</rss>

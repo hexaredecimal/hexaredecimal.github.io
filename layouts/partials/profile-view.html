@@ -1,0 +1,30 @@
+<div class="profile-home">
+{{ for profile in collections.profile }}
+<div class="banner{{ if profile.banner_image }} has-image{{ end }}"{{ if profile.banner_image }} style="background-image: linear-gradient(120deg, rgba(8, 56, 88, 0.62), rgba(13, 74, 112, 0.24)), url('{{ .Prefix }}{{ profile.banner_image }}')"{{ end }}>
+<div class="banner-inner">
+{{ if profile.banner_kicker }}<p class="banner-kicker">{{ profile.banner_kicker }}</p>{{ end }}
+<h1>{{ if profile.banner_title }}{{ profile.banner_title }}{{ else }}{{ profile.name }}{{ end }}</h1>
+{{ if profile.banner_subtitle }}<p class="banner-sub">{{ profile.banner_subtitle }}</p>{{ end }}
+</div>
+</div>
+{{ end }}
+{{< partial "stats-bar" >}}
+<div class="wrapper-content">
+<div class="container">
+{{< partial "profile-sidebar" >}}
+<section class="timeline">
+<nav class="timeline-tabs" aria-label="Profile sections">
+<a href="{{ .Prefix }}index.html" class="active">Posts</a>
+<a href="{{ .Prefix }}pages/feed.html?media=1">Media</a>
+<a href="{{ .Prefix }}pages/about.html">About</a>
+</nav>
+<div class="timeline-head">
+<h2>Latest posts</h2>
+<a class="view-all" href="{{ .Prefix }}pages/feed.html">View all posts</a>
+</div>
+{{< component "post-feed" >}}
+</section>
+{{< partial "right-widgets" >}}
+</div>
+</div>
+</div>

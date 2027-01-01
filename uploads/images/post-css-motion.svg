@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Abstract illustration of UI cards moving along an easing curve">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1f33"/>
+      <stop offset="0.55" stop-color="#10405f"/>
+      <stop offset="1" stop-color="#1a7fb0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.22" r="0.55">
+      <stop offset="0" stop-color="#7fd7ff" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#3bb9e3" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#3bb9e3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="curve" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#3bb9e3"/>
+      <stop offset="1" stop-color="#ffe08a"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#04121f" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <g opacity="0.16" stroke="#bfe8f7" stroke-width="1">
+    <path d="M0 135h1200M0 270h1200M0 405h1200M0 540h1200"/>
+    <path d="M150 0v675M300 0v675M450 0v675M600 0v675M750 0v675M900 0v675M1050 0v675"/>
+  </g>
+  <g filter="url(#soft)">
+    <rect x="90" y="110" width="330" height="190" rx="26" fill="#ffffff" fill-opacity="0.94"/>
+    <circle cx="140" cy="160" r="22" fill="#3bb9e3"/>
+    <rect x="178" y="146" width="150" height="14" rx="7" fill="#16324a"/>
+    <rect x="178" y="170" width="96" height="10" rx="5" fill="#9db4c4"/>
+    <rect x="122" y="208" width="266" height="12" rx="6" fill="#d7e6ef"/>
+    <rect x="122" y="232" width="212" height="12" rx="6" fill="#e3eef5"/>
+    <rect x="122" y="262" width="94" height="24" rx="12" fill="#3bb9e3" fill-opacity="0.18"/>
+  </g>
+  <g filter="url(#soft)">
+    <rect x="760" y="340" width="350" height="210" rx="26" fill="#ffffff" fill-opacity="0.95"/>
+    <rect x="792" y="374" width="180" height="16" rx="8" fill="#16324a"/>
+    <rect x="792" y="404" width="286" height="12" rx="6" fill="#d7e6ef"/>
+    <rect x="792" y="426" width="240" height="12" rx="6" fill="#e3eef5"/>
+    <rect x="792" y="448" width="262" height="12" rx="6" fill="#e3eef5"/>
+    <rect x="792" y="486" width="128" height="34" rx="17" fill="#3bb9e3"/>
+    <rect x="936" y="486" width="98" height="34" rx="17" fill="none" stroke="#3bb9e3" stroke-width="2"/>
+  </g>
+  <path d="M120 540 C 330 540, 360 250, 560 250 S 820 440, 1080 190" fill="none" stroke="url(#curve)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26"/>
+  <circle cx="342" cy="420" r="17" fill="#ffe08a"/>
+  <circle cx="560" cy="250" r="17" fill="#7fd7ff"/>
+  <circle cx="902" cy="352" r="17" fill="#ffffff"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#ffffff">
+    <text x="90" y="640" font-size="22" font-weight="700" letter-spacing="6" opacity="0.8">CSS IN MOTION</text>
+    <text x="1110" y="640" font-size="20" text-anchor="end" opacity="0.65">cubic-bezier(0.22, 1, 0.36, 1)</text>
+  </g>
+</svg>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{ .FullTitle }}</title>
+  <meta name="description" content="{{ .Description }}"/>
+  {{ .HeadAssets }}
+</head>
+<body class="page-post">
+  {{< partial "header" >}}
+  <div class="wrapper-content post-page">
+    <div class="container">
+      {{< partial "profile-sidebar" >}}
+      <main class="timeline post-article">
+        <article class="post-full">
+          <header class="post-full-head">
+            {{ if .Category }}<span class="post-category">{{ .Category }}</span>{{ end }}
+            <h1>{{ .Title }}</h1>
+            <div class="post-byline">
+              {{ for profile in collections.profile }}
+              <img src="{{ .Prefix }}{{ profile.avatar }}" alt="{{ profile.name }}"/>
+              <div>
+                <strong>{{ profile.name }}</strong>
+                <span><time datetime="{{ .Date }}">{{ .DateDisplay }}</time> · <a class="byline-handle" href="{{ .Prefix }}index.html">@{{ profile.handle }}</a></span>
+              </div>
+              {{ end }}
+            </div>
+          </header>
+          <div class="post-content">{{ .BodyContent }}</div>
+          <div class="post-actions">{{< component "tweet-actions" slug="{{ .Slug }}" title="{{ .Title }}" >}}</div>
+          <footer class="post-full-foot">
+            <a class="back-link" href="{{ .Prefix }}pages/feed.html">&larr; Back to the feed</a>
+            {{ if .Tags }}<div class="post-tags">{{ for tag in @tags }}<span class="chip">{{ tag }}</span>{{ end }}</div>{{ end }}
+          </footer>
+          {{ for profile in collections.profile }}
+          <section class="post-comments" id="comments" data-comments data-slug="{{ .Slug }}" data-avatar="{{ .Prefix }}{{ profile.avatar }}" data-name="{{ profile.name }}" data-handle="{{ profile.handle }}" aria-labelledby="comments-title">
+            <div class="comments-head">
+              <h2 id="comments-title">Comments</h2>
+              <span class="comments-count" data-comments-count>0</span>
+            </div>
+            <p class="comments-empty" data-comments-empty>No comments yet. Be the first to reply.</p>
+            <ul class="comment-list" data-comment-list></ul>
+            <form class="comment-form" data-comment-form>
+              <img class="comment-form-avatar" src="{{ .Prefix }}{{ profile.avatar }}" alt="">
+              <div class="comment-form-field">
+                <textarea rows="2" maxlength="280" placeholder="Post your reply" aria-label="Write a comment" data-comment-input required></textarea>
+                <div class="comment-form-foot">
+                  <span class="comment-chars" data-comment-chars>280</span>
+                  <button type="submit" class="btn-primary comment-submit" disabled>Reply</button>
+                </div>
+              </div>
+            </form>
+            <p class="comments-note">Comments are saved in this browser.</p>
+          </section>
+          {{ end }}
+        </article>
+      </main>
+      {{< partial "right-widgets" >}}
+    </div>
+  </div>
+  {{< partial "footer" >}}
+  {{ .BodyAssets }}
+</body>
+</html>

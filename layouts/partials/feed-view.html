@@ -1,0 +1,24 @@
+<div class="wrapper-content feed-page" data-feed>
+<div class="container">
+{{< partial "profile-sidebar" >}}
+<section class="timeline">
+<nav class="timeline-tabs" aria-label="Feed views">
+<a href="{{ .Prefix }}pages/feed.html" class="active">Posts</a>
+<a href="{{ .Prefix }}pages/feed.html?media=1">Media</a>
+<a href="{{ .Prefix }}pages/about.html">About</a>
+</nav>
+<div class="feed-head">
+<div>
+<h2>{{ heading }}</h2>
+<p>{{ intro }}</p>
+</div>
+<a class="btn-outline" href="{{ .Prefix }}feed.xml">RSS</a>
+</div>
+<div class="feed-filter-note" id="feed-filter-note" hidden></div>
+<div class="media-grid" id="feed-media-grid" hidden></div>
+{{< component "post-feed" >}}
+<p class="feed-empty" id="feed-empty" hidden><span id="feed-empty-text">No posts match your filters.</span> <a href="{{ .Prefix }}pages/feed.html">Clear filters</a></p>
+</section>
+{{< partial "right-widgets" >}}
+</div>
+</div>

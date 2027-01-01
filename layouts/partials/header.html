@@ -1,0 +1,31 @@
+<header id="main-header">
+  <div class="container">
+    <nav aria-label="Primary">
+      <ul>
+        {{ for item in @nav }}
+        <li><a href="{{ item.url }}" target="{{ item.target }}">{{ if item.icon }}<img src="{{ .Prefix }}{{ item.icon }}" alt="">{{ end }}<span>{{ item.label }}</span></a></li>
+        {{ end }}
+      </ul>
+    </nav>
+    {{ for profile in collections.profile }}
+    <a class="brand" href="{{ .Prefix }}index.html" aria-label="{{ profile.name }} profile">{{ if profile.logo }}<img src="{{ .Prefix }}{{ profile.logo }}" alt="Logo">{{ else }}<span class="brand-name">{{ profile.name }}</span>{{ end }}</a>
+    <div class="side">
+      <form class="search-form" action="{{ .Prefix }}pages/feed.html" method="get" role="search">
+        <img class="search-icon" src="{{ .Prefix }}uploads/images/search.svg" alt="">
+        <input type="search" name="q" placeholder="Search posts" aria-label="Search posts">
+        <button type="button" class="search-cancel">Cancel</button>
+      </form>
+      <a class="header-avatar" href="{{ .Prefix }}index.html" aria-label="Open {{ profile.name }}'s profile"><img src="{{ .Prefix }}{{ profile.avatar }}" alt="{{ profile.name }}"></a>
+      <a class="btn-primary" href="{{ .Prefix }}feed.xml">Subscribe</a>
+    </div>
+    {{ end }}
+  </div>
+</header>
+<nav class="mobile-tabbar" aria-label="App menu">
+  {{ for item in @nav }}
+  <a href="{{ item.url }}" target="{{ item.target }}"{{ if item.target == "_blank" }} rel="noopener"{{ end }}>{{ if item.icon }}<span class="tab-icon" style="-webkit-mask-image: url('{{ .Prefix }}{{ item.icon }}'); mask-image: url('{{ .Prefix }}{{ item.icon }}')" aria-hidden="true"></span>{{ end }}<span>{{ item.label }}</span></a>
+  {{ if loop.first }}
+  <button type="button" class="tabbar-search" aria-label="Search posts"><span class="tab-icon" style="-webkit-mask-image: url('{{ .Prefix }}uploads/images/search.svg'); mask-image: url('{{ .Prefix }}uploads/images/search.svg')" aria-hidden="true"></span><span>Search</span></button>
+  {{ end }}
+  {{ end }}
+</nav>

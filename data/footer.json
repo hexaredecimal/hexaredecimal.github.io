@@ -1,0 +1,12 @@
+{
+  "name": "Footer",
+  "slug": "footer",
+  "description": "Footer links managed from Nav & Footer or Data Collections.",
+  "fields": ["label", "url", "target"],
+  "records": [
+    {"id": "ftr_1", "label": "Profile", "url": "index.html", "target": "_self"},
+    {"id": "ftr_2", "label": "Feed", "url": "pages/feed.html", "target": "_self"},
+    {"id": "ftr_3", "label": "RSS", "url": "feed.xml", "target": "_self"},
+    {"id": "ftr_4", "label": "GitHub", "url": "https://github.com/hexaredecimal/", "target": "_blank"}
+  ]
+}

@@ -1,0 +1,81 @@
+.tweet-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  width: calc(100% + 16px);
+  margin: 8px 0 0 -8px;
+}
+.tweet-actions .tw-act {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #657786;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.tweet-actions .tw-act svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: fill 0.15s ease, transform 0.15s ease;
+}
+.tweet-actions .tw-act:active svg { transform: scale(0.88); }
+.tweet-actions .tw-act:focus-visible { outline: 2px solid var(--accent, #3bb9e3); outline-offset: 1px; }
+.tweet-actions .tw-comment:hover,
+.tweet-actions .tw-share:hover,
+.tweet-actions .tw-share.is-active { color: var(--accent-strong, #1a91c9); background: rgba(59, 185, 227, 0.14); }
+.tweet-actions .tw-repost:hover { color: #17a673; background: rgba(23, 166, 115, 0.12); }
+.tweet-actions .tw-repost.is-active { color: #17a673; }
+.tweet-actions .tw-like:hover { color: #e0245e; background: rgba(224, 36, 94, 0.1); }
+.tweet-actions .tw-like.is-active { color: #e0245e; }
+.tweet-actions .tw-like.is-active svg { fill: currentColor; }
+.tweet-actions .tw-count {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.tweet-actions .tw-count[hidden] { display: none; }
+
+.tweet-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 1200;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #1f2326;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.24);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.tweet-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 820px) {
+  .tweet-toast { bottom: calc(74px + env(safe-area-inset-bottom)); }
+}

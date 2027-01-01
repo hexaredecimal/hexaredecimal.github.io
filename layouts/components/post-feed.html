@@ -1,0 +1,7 @@
+<ul class="tweets">
+{{ for post in @posts }}
+{{< component "tweet-card" post_url="{{ post.url }}" title="{{ post.title }}" date="{{ post.date }}" date_display="{{ post.date_display }}" category="{{ post.category }}" excerpt="{{ post.excerpt }}" content="{{ post.content }}" slug="{{ post.slug }}" >}}
+{{ else }}
+<li class="empty-state">No published posts yet. Write the first one in WebComposer Studio.</li>
+{{ end }}
+</ul>

@@ -1,0 +1,13 @@
+{
+  "name": "Recommended reads",
+  "slug": "recommended",
+  "description": "Recommended reads shown in the right sidebar widget: name, handle/site, monogram initial and link.",
+  "fields": ["name", "handle", "initial", "url"],
+  "records": [
+    {"id": "recommended_2", "name": "r/Programming Languages", "handle": "Programming languages", "initial": "r/PL", "url": "https://www.reddit.com/r/ProgrammingLanguages/"},
+    {"id": "recommended_3", "name": "r/Programming", "handle": "Programming", "initial": "PROG", "url": "https://www.reddit.com/r/Programming/"},
+    {"id": "recommended_4", "name": "r/Compilers", "handle": "Compilers", "initial": "COMP", "url": "https://www.reddit.com/r/Compilers"},
+    {"id": "recommended_5", "name": "r/C++", "handle": "C++", "initial": "CPP", "url": "https://www.reddit.com/r/CPP"},
+    {"id": "recommended_6", "name": "hexaredecimal@github.com", "handle": "hexaredecimal", "initial": "HEX", "url": "https://github.com/hexaredecimal"}
+  ]
+}

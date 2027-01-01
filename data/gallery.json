@@ -1,0 +1,8 @@
+{
+  "name": "Gallery",
+  "slug": "gallery",
+  "description": "Thumbnails for the Photos and videos widget in the profile sidebar.",
+  "fields": ["image", "alt", "url"],
+  "records": [
+  ]
+}

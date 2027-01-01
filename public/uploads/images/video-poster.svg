@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Video cover: inside my WebComposer workspace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102a43"/>
+      <stop offset="0.6" stop-color="#16466a"/>
+      <stop offset="1" stop-color="#1d6a94"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.15" r="0.55">
+      <stop offset="0" stop-color="#3bb9e3" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3bb9e3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <g opacity="0.18" stroke="#bfe8f7">
+    <path d="M110 500h980" stroke-width="2"/>
+    <path d="M120 180h960" stroke-width="2" stroke-dasharray="8 16"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif" text-anchor="middle" fill="#ffffff">
+    <text x="600" y="300" font-size="58" font-weight="700">Inside my WebComposer workspace</text>
+    <text x="600" y="356" font-size="24" fill="#bfe8f7">A short tour · blog demo clip</text>
+  </g>
+  <circle cx="600" cy="462" r="52" fill="#3bb9e3"/>
+  <path d="M585 433 L637 462 L585 491 Z" fill="#ffffff"/>
+  <text x="600" y="590" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16" letter-spacing="4" fill="#bfe8f7">VIDEO · 0:04</text>
+</svg>

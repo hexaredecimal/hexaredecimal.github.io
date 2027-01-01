@@ -1,0 +1,37 @@
+<aside class="profile">
+{{ for profile in collections.profile }}
+<img src="{{ .Prefix }}{{ profile.avatar }}" class="avatar" alt="{{ profile.name }}">
+<h1>{{ profile.name }}</h1>
+<span class="handle">@{{ profile.handle }}</span>
+<p class="bio">{{ profile.bio }}</p>
+<ul class="mobile-stats" aria-label="Profile stats">
+<li><strong>{{ for p in @posts }}{{ if loop.last }}{{ loop.count }}{{ end }}{{ else }}0{{ end }}</strong> Posts</li>
+{{ for stat in collections.stats }}
+<li><strong>{{ stat.value }}</strong> {{ stat.label }}</li>
+{{ end }}
+</ul>
+<ul class="list">
+<li><img src="{{ .Prefix }}uploads/images/place.svg" alt="Location">{{ profile.location }}</li>
+{{ if profile.url }}<li><img src="{{ .Prefix }}uploads/images/url.svg" alt="Website"><a href="{{ profile.url }}" target="_blank" rel="noopener">{{ if profile.website }}{{ profile.website }}{{ else }}{{ profile.url }}{{ end }}</a></li>{{ end }}
+<li><img src="{{ .Prefix }}uploads/images/joined.svg" alt="Joined">{{ profile.joined }}</li>
+<li><img src="{{ .Prefix }}uploads/images/born.svg" alt="Born">{{ profile.born }}</li>
+</ul>
+<a class="view-profile" href="{{ .Prefix }}index.html">View profile</a>
+<div class="widget topics">
+<strong><img src="{{ .Prefix }}uploads/images/search.svg" alt="">Topics I write about</strong>
+<div class="chips">
+{{ for topic in collections.topics }}
+<span class="chip">{{ topic.name }}</span>
+{{ end }}
+</div>
+</div>
+<div class="widget images">
+<strong><img src="{{ .Prefix }}uploads/images/images.svg" alt="">Photos and videos</strong>
+<ul>
+{{ for item in collections.gallery }}
+<li><a href="{{ item.url }}"><img src="{{ .Prefix }}{{ item.image }}" alt="{{ item.alt }}"></a></li>
+{{ end }}
+</ul>
+</div>
+{{ end }}
+</aside>

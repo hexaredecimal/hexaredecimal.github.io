@@ -1,0 +1,11 @@
+{
+  "name": "Navigation",
+  "slug": "navigation",
+  "description": "App menu links used by the desktop header and the mobile bottom tab bar. The Search tab is added automatically. The icon field is optional and relative to uploads/.",
+  "fields": ["label", "url", "target", "icon"],
+  "records": [
+    {"id": "nav_1", "label": "Home", "url": "pages/home.html", "target": "_self", "icon": "uploads/images/home.svg"},
+    {"id": "nav_2", "label": "Feed", "url": "pages/feed.html", "target": "_self", "icon": "uploads/images/feed.svg"},
+    {"id": "nav_3", "label": "About", "url": "index.html", "target": "_self", "icon": "uploads/images/profile.svg"}
+  ]
+}

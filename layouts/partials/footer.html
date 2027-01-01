@@ -1,0 +1,10 @@
+<footer id="site-footer">
+  <div class="container">
+    <p>{{ for profile in collections.profile }}&copy; {{ profile.name }} &middot; {{ else }}&copy; {{ .Site.Title }} &middot; {{ end }}Built with WebComposer</p>
+    <ul>
+      {{ for item in @footer }}
+      <li><a href="{{ item.url }}" target="{{ item.target }}"{{ if item.target == "_blank" }} rel="noopener"{{ end }}>{{ item.label }}</a></li>
+      {{ end }}
+    </ul>
+  </div>
+</footer>

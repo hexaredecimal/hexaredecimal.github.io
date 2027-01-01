@@ -1,0 +1,20 @@
+<div class="bar">
+  <div class="container">
+    <ul class="stats">
+      <li class="active">
+        <span>Posts</span>
+        <strong>{{ for p in @posts }}{{ if loop.last }}{{ loop.count }}{{ end }}{{ else }}0{{ end }}</strong>
+      </li>
+      {{ for stat in collections.stats }}
+      <li>
+        <span>{{ stat.label }}</span>
+        <strong>{{ stat.value }}</strong>
+      </li>
+      {{ end }}
+    </ul>
+    <div class="actions">
+      <a class="btn-outline" href="{{ .Prefix }}feed.xml">RSS Feed</a>
+      <a class="more-link" href="{{ .Prefix }}pages/feed.html" aria-label="Open the feed"><img src="{{ .Prefix }}uploads/images/more.svg" alt=""></a>
+    </div>
+  </div>
+</div>

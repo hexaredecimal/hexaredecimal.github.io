@@ -1,0 +1,10 @@
+{
+  "name": "Sidebar widgets",
+  "slug": "widgets",
+  "description": "Headings, copy, button labels and links for the right sidebar widgets. The recommended items themselves live in the Recommended reads collection.",
+  "fields": ["slot", "title", "text", "action_label", "href", "more_label"],
+  "records": [
+    {"id": "widget_recommended", "slot": "recommended", "title": "Recommended reads", "text": "", "action_label": "Visit", "href": "pages/feed.html", "more_label": "View all"},
+    {"id": "widget_subscribe", "slot": "subscribe", "title": "Stay in the loop", "text": "New posts land in the RSS feed first. Grab the feed and read on your terms.", "action_label": "Subscribe via RSS", "href": "feed.xml", "more_label": ""}
+  ]
+}

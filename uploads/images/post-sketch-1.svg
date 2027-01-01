@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Warm abstract color study with overlapping circles and arcs">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff7ec"/>
+      <stop offset="1" stop-color="#ffe1cf"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb35c"/>
+      <stop offset="1" stop-color="#ff6b6b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="880" cy="240" r="210" fill="url(#sun)"/>
+  <circle cx="880" cy="240" r="150" fill="#fff7ec" opacity="0.24"/>
+  <path d="M0 520 C 230 380, 420 620, 650 480 S 1030 390, 1200 500 L1200 675 L0 675 Z" fill="#1d4e6b"/>
+  <path d="M0 575 C 250 470, 470 660, 720 540 S 1040 490, 1200 560 L1200 675 L0 675 Z" fill="#3bb9e3"/>
+  <g stroke="#12293d" stroke-width="3" fill="none" opacity="0.6">
+    <circle cx="270" cy="220" r="96"/>
+    <circle cx="330" cy="270" r="96"/>
+    <path d="M70 95h250M70 120h160"/>
+  </g>
+  <text x="70" y="404" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5" fill="#12293d">SKETCH 01 · GOLDEN HOUR</text>
+</svg>

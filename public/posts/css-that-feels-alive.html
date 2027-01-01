@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CSS that feels alive: small motion, big personality - Hexaredecimal</title>
+  <meta name="description" content="Motion is more than decoration. A few deliberate transitions can make an interface feel responsive, human and memorable without hurting performance."/>
+  <link rel="icon" type="image/svg+xml" href="../uploads/images/logo.svg"/>
+<link rel="stylesheet" href="../assets/css/site.css"/>
+<style>
+.tweet-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  width: calc(100% + 16px);
+  margin: 8px 0 0 -8px;
+}
+.tweet-actions .tw-act {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #657786;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.tweet-actions .tw-act svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: fill 0.15s ease, transform 0.15s ease;
+}
+.tweet-actions .tw-act:active svg { transform: scale(0.88); }
+.tweet-actions .tw-act:focus-visible { outline: 2px solid var(--accent, #3bb9e3); outline-offset: 1px; }
+.tweet-actions .tw-comment:hover,
+.tweet-actions .tw-share:hover,
+.tweet-actions .tw-share.is-active { color: var(--accent-strong, #1a91c9); background: rgba(59, 185, 227, 0.14); }
+.tweet-actions .tw-repost:hover { color: #17a673; background: rgba(23, 166, 115, 0.12); }
+.tweet-actions .tw-repost.is-active { color: #17a673; }
+.tweet-actions .tw-like:hover { color: #e0245e; background: rgba(224, 36, 94, 0.1); }
+.tweet-actions .tw-like.is-active { color: #e0245e; }
+.tweet-actions .tw-like.is-active svg { fill: currentColor; }
+.tweet-actions .tw-count {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.tweet-actions .tw-count[hidden] { display: none; }
+
+.tweet-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 1200;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #1f2326;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.24);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.tweet-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 820px) {
+  .tweet-toast { bottom: calc(74px + env(safe-area-inset-bottom)); }
+}
+
+</style>
+
+</head>
+<body class="page-post">
+  <header id="main-header">
+  <div class="container">
+    <nav aria-label="Primary">
+      <ul>
+        
+        <li><a href="../pages/home.html" target="_self"><img src="../uploads/images/home.svg" alt=""><span>Home</span></a></li>
+        
+        <li><a href="../pages/feed.html" target="_self"><img src="../uploads/images/feed.svg" alt=""><span>Feed</span></a></li>
+        
+        <li><a href="../index.html" target="_self"><img src="../uploads/images/profile.svg" alt=""><span>About</span></a></li>
+        
+      </ul>
+    </nav>
+    
+    <a class="brand" href="../index.html" aria-label="Gama Sibusiso profile"><img src="../uploads/images/logo.svg " alt="Logo"></a>
+    <div class="side">
+      <form class="search-form" action="../pages/feed.html" method="get" role="search">
+        <img class="search-icon" src="../uploads/images/search.svg" alt="">
+        <input type="search" name="q" placeholder="Search posts" aria-label="Search posts">
+        <button type="button" class="search-cancel">Cancel</button>
+      </form>
+      <a class="header-avatar" href="../index.html" aria-label="Open Gama Sibusiso's profile"><img src="../uploads/images/avatar.png" alt="Gama Sibusiso"></a>
+      <a class="btn-primary" href="../feed.xml">Subscribe</a>
+    </div>
+    
+  </div>
+</header>
+<nav class="mobile-tabbar" aria-label="App menu">
+  
+  <a href="../pages/home.html" target="_self"><span class="tab-icon" style="-webkit-mask-image: url('../uploads/images/home.svg'); mask-image: url('../uploads/images/home.svg')" aria-hidden="true"></span><span>Home</span></a>
+  
+  <button type="button" class="tabbar-search" aria-label="Search posts"><span class="tab-icon" style="-webkit-mask-image: url('../uploads/images/search.svg'); mask-image: url('../uploads/images/search.svg')" aria-hidden="true"></span><span>Search</span></button>
+  
+  
+  <a href="../pages/feed.html" target="_self"><span class="tab-icon" style="-webkit-mask-image: url('../uploads/images/feed.svg'); mask-image: url('../uploads/images/feed.svg')" aria-hidden="true"></span><span>Feed</span></a>
+  
+  
+  <a href="../index.html" target="_self"><span class="tab-icon" style="-webkit-mask-image: url('../uploads/images/profile.svg'); mask-image: url('../uploads/images/profile.svg')" aria-hidden="true"></span><span>About</span></a>
+  
+  
+</nav>
+
+  <div class="wrapper-content post-page">
+    <div class="container">
+      <aside class="profile">
+
+<img src="../uploads/images/avatar.png" class="avatar" alt="Gama Sibusiso">
+<h1>Gama Sibusiso</h1>
+<span class="handle">@hexaredecimal</span>
+<p class="bio">A programmer from the internet</p>
+<ul class="mobile-stats" aria-label="Profile stats">
+<li><strong>6</strong> Posts</li>
+
+<li><strong>0</strong> Following</li>
+
+<li><strong>69420</strong> Followers</li>
+
+<li><strong>12</strong> Likes</li>
+
+</ul>
+<ul class="list">
+<li><img src="../uploads/images/place.svg" alt="Location">Earth</li>
+
+<li><img src="../uploads/images/joined.svg" alt="Joined">Joined October 2019</li>
+<li><img src="../uploads/images/born.svg" alt="Born">Born the 18th of September 2002</li>
+</ul>
+<a class="view-profile" href="../index.html">View profile</a>
+<div class="widget topics">
+<strong><img src="../uploads/images/search.svg" alt="">Topics I write about</strong>
+<div class="chips">
+
+<span class="chip">Glang</span>
+
+<span class="chip">Compilers</span>
+
+<span class="chip">Web Development</span>
+
+<span class="chip">Golang</span>
+
+<span class="chip">WebComposer</span>
+
+</div>
+</div>
+<div class="widget images">
+<strong><img src="../uploads/images/images.svg" alt="">Photos and videos</strong>
+<ul>
+
+<li><a href="../posts/css-that-feels-alive.html"><img src="../uploads/images/post-css-motion.svg" alt="CSS motion cover art"></a></li>
+
+<li><a href="../posts/design-tokens-team-sport.html"><img src="../uploads/images/post-tokens-1.svg" alt="Color tokens board"></a></li>
+
+<li><a href="../posts/webcomposer-workspace-tour.html"><img src="../uploads/images/webcomposer-tour-poster.jpg" alt="WebComposer workspace video frame"></a></li>
+
+<li><a href="../posts/weekend-ui-sketches.html"><img src="../uploads/images/post-sketch-1.svg" alt="Golden hour color study"></a></li>
+
+<li><a href="../posts/design-tokens-team-sport.html"><img src="../uploads/images/post-tokens-2.svg" alt="Typography and component tokens"></a></li>
+
+<li><a href="../posts/weekend-ui-sketches.html"><img src="../uploads/images/post-sketch-2.svg" alt="Night palette color study"></a></li>
+
+</ul>
+</div>
+
+</aside>
+
+      <main class="timeline post-article">
+        <article class="post-full">
+          <header class="post-full-head">
+            <span class="post-category">CSS</span>
+            <h1>CSS that feels alive: small motion, big personality</h1>
+            <div class="post-byline">
+              
+              <img src="../uploads/images/avatar.png" alt="Gama Sibusiso"/>
+              <div>
+                <strong>Gama Sibusiso</strong>
+                <span><time datetime="2026-12-20">Dec 20, 2026</time> · <a class="byline-handle" href="../index.html">@hexaredecimal</a></span>
+              </div>
+              
+            </div>
+          </header>
+          <div class="post-content"><p>There is a moment, right after a button responds to your click, when an interface either feels like a pile of boxes or like something that understands you. That moment is almost never about the click handler. It is about the 180 milliseconds that follow.</p>
+<p><img src="../uploads/images/post-css-motion.svg" alt="Abstract illustration of UI cards moving along an easing curve"></p>
+<h2>Start with the question, not the keyframes</h2>
+<p>Before choosing a duration or an easing curve, I ask what the movement is supposed to explain. Did something appear? Where did it come from? Did a value change? Motion answers those questions, and when it does, it stops being decoration.</p>
+<p>A few rules I keep coming back to:</p>
+<ul>
+<li>Keep most interface transitions between <strong>140ms and 240ms</strong>.</li>
+<li>Animate <code>transform</code> and <code>opacity</code> when you can; leave layout properties for the rare cases that really need them.</li>
+<li>Use a curve like <code>cubic-bezier(0.22, 1, 0.36, 1)</code> for entrances and a shorter, sharper curve for exits.</li>
+<li>Respect <code>prefers-reduced-motion</code> from day one, not as an afterthought.</li>
+</ul>
+<h2>Small details add up</h2>
+<p>A card that lifts two pixels on hover. A chip that settles into place with a gentle overshoot. A link underline that slides rather than blinks on. None of these are impressive in isolation, but together they give an interface a point of view.</p>
+<blockquote><p>Good motion is felt before it is noticed. Great motion is only noticed when it is missing.</p></blockquote>
+<h2>Keep it cheap and honest</h2>
+<p>Most of my favourite touches are pure CSS. No JavaScript, no layout thrash, no extra library. CSS transitions and animations stay smooth when they work on <code>transform</code> and <code>opacity</code>, and they degrade gracefully when a browser or a user prefers less movement.</p>
+<p>The goal is never to show off a curve. It is to make the interface feel like it is listening. A little restraint, a consistent duration scale and one or two signature moments are usually enough to make a page feel alive.</p></div>
+          <div class="post-actions"><div class="tweet-actions" data-tweet-actions data-slug="css-that-feels-alive" data-title="CSS that feels alive: small motion, big personality">
+  <a class="tw-act tw-comment" href="#comments" aria-label="Comment on CSS that feels alive: small motion, big personality">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span class="tw-count" data-count="comments" hidden>0</span>
+  </a>
+  <button type="button" class="tw-act tw-repost" data-action="repost" aria-pressed="false" aria-label="Repost">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+    <span class="tw-count" data-count="reposts" hidden>0</span>
+  </button>
+  <button type="button" class="tw-act tw-like" data-action="like" aria-pressed="false" aria-label="Like">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <span class="tw-count" data-count="likes" hidden>0</span>
+  </button>
+  <button type="button" class="tw-act tw-share" data-action="share" aria-label="Share post">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+  </button>
+</div>
+</div>
+          <footer class="post-full-foot">
+            <a class="back-link" href="../pages/feed.html">&larr; Back to the feed</a>
+            <div class="post-tags"><span class="chip">css</span><span class="chip">animation</span><span class="chip">ui</span></div>
+          </footer>
+          
+          <section class="post-comments" id="comments" data-comments data-slug="css-that-feels-alive" data-avatar="../uploads/images/avatar.png" data-name="Gama Sibusiso" data-handle="hexaredecimal" aria-labelledby="comments-title">
+            <div class="comments-head">
+              <h2 id="comments-title">Comments</h2>
+              <span class="comments-count" data-comments-count>0</span>
+            </div>
+            <p class="comments-empty" data-comments-empty>No comments yet. Be the first to reply.</p>
+            <ul class="comment-list" data-comment-list></ul>
+            <form class="comment-form" data-comment-form>
+              <img class="comment-form-avatar" src="../uploads/images/avatar.png" alt="">
+              <div class="comment-form-field">
+                <textarea rows="2" maxlength="280" placeholder="Post your reply" aria-label="Write a comment" data-comment-input required></textarea>
+                <div class="comment-form-foot">
+                  <span class="comment-chars" data-comment-chars>280</span>
+                  <button type="submit" class="btn-primary comment-submit" disabled>Reply</button>
+                </div>
+              </div>
+            </form>
+            <p class="comments-note">Comments are saved in this browser.</p>
+          </section>
+          
+        </article>
+      </main>
+      <aside class="widgets">
+
+
+<div class="widget follow">
+<div class="title"><strong>Recommended reads</strong><a href="../pages/feed.html">View all</a></div>
+<ul>
+
+<li>
+<div class="profile">
+<span class="monogram" aria-hidden="true">r/PL</span>
+<div class="info">
+<strong>r/Programming Languages <span>Programming languages</span></strong>
+<a class="btn-small" href="https://www.reddit.com/r/ProgrammingLanguages/" target="_blank" rel="noopener">Visit</a>
+</div>
+</div>
+</li>
+
+<li>
+<div class="profile">
+<span class="monogram" aria-hidden="true">PROG</span>
+<div class="info">
+<strong>r/Programming <span>Programming</span></strong>
+<a class="btn-small" href="https://www.reddit.com/r/Programming/" target="_blank" rel="noopener">Visit</a>
+</div>
+</div>
+</li>
+
+<li>
+<div class="profile">
+<span class="monogram" aria-hidden="true">COMP</span>
+<div class="info">
+<strong>r/Compilers <span>Compilers</span></strong>
+<a class="btn-small" href="https://www.reddit.com/r/Compilers" target="_blank" rel="noopener">Visit</a>
+</div>
+</div>
+</li>
+
+<li>
+<div class="profile">
+<span class="monogram" aria-hidden="true">CPP</span>
+<div class="info">
+<strong>r/C++ <span>C++</span></strong>
+<a class="btn-small" href="https://www.reddit.com/r/CPP" target="_blank" rel="noopener">Visit</a>
+</div>
+</div>
+</li>
+
+<li>
+<div class="profile">
+<span class="monogram" aria-hidden="true">HEX</span>
+<div class="info">
+<strong>hexaredecimal@github.com <span>hexaredecimal</span></strong>
+<a class="btn-small" href="https://github.com/hexaredecimal" target="_blank" rel="noopener">Visit</a>
+</div>
+</div>
+</li>
+
+</ul>
+</div>
+
+
+
+
+
+<div class="widget subscribe-widget">
+<div class="title"><strong>Stay in the loop</strong></div>
+<p>New posts land in the RSS feed first. Grab the feed and read on your terms.</p>
+<a class="btn-primary btn-wide" href="../feed.xml">Subscribe via RSS</a>
+</div>
+
+
+</aside>
+
+    </div>
+  </div>
+  <footer id="site-footer">
+  <div class="container">
+    <p>&copy; Gama Sibusiso &middot; Built with WebComposer</p>
+    <ul>
+      
+      <li><a href="../index.html" target="_self">Profile</a></li>
+      
+      <li><a href="../pages/feed.html" target="_self">Feed</a></li>
+      
+      <li><a href="../feed.xml" target="_self">RSS</a></li>
+      
+      <li><a href="https://github.com/gabrieldejesus" target="_blank" rel="noopener">GitHub</a></li>
+      
+    </ul>
+  </div>
+</footer>
+
+  <script src="../assets/js/site.js"></script>
+<script>
+(function () {
+  var INTERACTIONS_KEY = 'twitter-profile:interactions';
+  var COMMENTS_KEY = 'twitter-profile:comments';
+
+  function readStore(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      if (!raw) return fallback;
+      var parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : fallback;
+    } catch (err) {
+      return fallback;
+    }
+  }
+  function writeStore(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (err) { /* storage unavailable */ }
+  }
+  function slugState(slug) {
+    var all = readStore(INTERACTIONS_KEY, {});
+    var state = all[slug];
+    return {
+      liked: !!(state && state.liked),
+      reposted: !!(state && state.reposted)
+    };
+  }
+  function setSlugState(slug, state) {
+    var all = readStore(INTERACTIONS_KEY, {});
+    all[slug] = { liked: !!state.liked, reposted: !!state.reposted };
+    writeStore(INTERACTIONS_KEY, all);
+  }
+  function slugComments(slug) {
+    var all = readStore(COMMENTS_KEY, {});
+    var list = all[slug];
+    return Array.isArray(list) ? list : [];
+  }
+  function setSlugComments(slug, list) {
+    var all = readStore(COMMENTS_KEY, {});
+    all[slug] = list;
+    writeStore(COMMENTS_KEY, all);
+  }
+
+  function setCount(bar, name, value) {
+    var el = bar.querySelector('[data-count="' + name + '"]');
+    if (!el) return;
+    el.textContent = String(value);
+    el.hidden = !(value > 0);
+  }
+  function updateBar(bar) {
+    var slug = bar.getAttribute('data-slug');
+    if (!slug) return;
+    var state = slugState(slug);
+    var commentCount = slugComments(slug).length;
+    var likeBtn = bar.querySelector('[data-action="like"]');
+    var repostBtn = bar.querySelector('[data-action="repost"]');
+    if (likeBtn) {
+      likeBtn.classList.toggle('is-active', state.liked);
+      likeBtn.setAttribute('aria-pressed', state.liked ? 'true' : 'false');
+    }
+    if (repostBtn) {
+      repostBtn.classList.toggle('is-active', state.reposted);
+      repostBtn.setAttribute('aria-pressed', state.reposted ? 'true' : 'false');
+    }
+    setCount(bar, 'comments', commentCount);
+    setCount(bar, 'reposts', state.reposted ? 1 : 0);
+    setCount(bar, 'likes', state.liked ? 1 : 0);
+  }
+  function refreshSlug(slug) {
+    var bars = document.querySelectorAll('[data-tweet-actions]');
+    Array.prototype.forEach.call(bars, function (bar) {
+      if (bar.getAttribute('data-slug') === slug) updateBar(bar);
+    });
+  }
+
+  var toastEl = null;
+  var toastTimer = null;
+  function showToast(message) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'tweet-toast';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = message;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-visible'); }, 2400);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function shareUrl(bar) {
+    var postUrl = bar.getAttribute('data-post-url');
+    if (postUrl) {
+      try { return new URL(postUrl, window.location.href).href; } catch (err) { return postUrl; }
+    }
+    return window.location.href.split('#')[0];
+  }
+  function handleShare(bar, btn) {
+    var url = shareUrl(bar);
+    var title = bar.getAttribute('data-title') || document.title;
+    var ua = navigator.userAgent || '';
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) && typeof navigator.share === 'function') {
+      try {
+        var result = navigator.share({ title: title, url: url });
+        if (result && typeof result.catch === 'function') result.catch(function () {});
+      } catch (err) { /* ignore */ }
+      return;
+    }
+    copyText(url).then(function (ok) {
+      showToast(ok ? 'Link copied to clipboard' : url);
+      if (ok) {
+        btn.classList.add('is-active');
+        setTimeout(function () { btn.classList.remove('is-active'); }, 900);
+      }
+    });
+  }
+
+  function focusCommentInput(section) {
+    var input = section.querySelector('[data-comment-input]');
+    if (!input) return;
+    setTimeout(function () {
+      try { input.focus({ preventScroll: true }); } catch (err) { input.focus(); }
+    }, 260);
+  }
+
+  function findAction(target) {
+    var node = target;
+    while (node && node !== document) {
+      if (node.getAttribute && node.getAttribute('data-action')) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function bindBar(bar) {
+    if (bar.getAttribute('data-bound') === '1') return;
+    bar.setAttribute('data-bound', '1');
+    updateBar(bar);
+    bar.addEventListener('click', function (ev) {
+      var btn = findAction(ev.target);
+      if (!btn || !bar.contains(btn)) return;
+      var action = btn.getAttribute('data-action');
+      var slug = bar.getAttribute('data-slug');
+      if (!slug) return;
+      if (action === 'like' || action === 'repost') {
+        ev.preventDefault();
+        var state = slugState(slug);
+        if (action === 'like') state.liked = !state.liked;
+        else state.reposted = !state.reposted;
+        setSlugState(slug, state);
+        refreshSlug(slug);
+      } else if (action === 'share') {
+        ev.preventDefault();
+        handleShare(bar, btn);
+      }
+    });
+    var commentLink = bar.querySelector('.tw-comment');
+    if (commentLink) {
+      commentLink.addEventListener('click', function (ev) {
+        var href = commentLink.getAttribute('href') || '';
+        if (href.charAt(0) !== '#') return;
+        var section = document.getElementById('comments');
+        if (!section) return;
+        ev.preventDefault();
+        if (section.scrollIntoView) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else section.scrollIntoView();
+        focusCommentInput(section);
+      });
+    }
+  }
+
+  function formatWhen(iso) {
+    var d = iso ? new Date(iso) : new Date();
+    if (isNaN(d.getTime())) return '';
+    var diff = Date.now() - d.getTime();
+    if (diff >= 0 && diff < 60000) return 'Just now';
+    if (diff >= 0 && diff < 3600000) return Math.floor(diff / 60000) + 'm';
+    if (diff >= 0 && diff < 86400000) return Math.floor(diff / 3600000) + 'h';
+    try {
+      return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    } catch (err) {
+      return d.toDateString();
+    }
+  }
+
+  function renderComments(section) {
+    var slug = section.getAttribute('data-slug');
+    var list = section.querySelector('[data-comment-list]');
+    if (!list) return;
+    var items = slugComments(slug);
+    var name = section.getAttribute('data-name') || '';
+    var handle = section.getAttribute('data-handle') || '';
+    var avatar = section.getAttribute('data-avatar') || '';
+    list.textContent = '';
+    items.forEach(function (item) {
+      var li = document.createElement('li');
+      li.className = 'comment-item';
+      var img = document.createElement('img');
+      img.className = 'comment-avatar';
+      img.src = avatar;
+      img.alt = '';
+      img.loading = 'lazy';
+      var body = document.createElement('div');
+      body.className = 'comment-body';
+      var meta = document.createElement('div');
+      meta.className = 'comment-meta';
+      var author = document.createElement('strong');
+      author.textContent = name;
+      meta.appendChild(author);
+      if (handle) {
+        var handleEl = document.createElement('span');
+        handleEl.textContent = '@' + handle;
+        meta.appendChild(handleEl);
+      }
+      var time = document.createElement('time');
+      time.setAttribute('datetime', item.date || '');
+      time.textContent = formatWhen(item.date);
+      meta.appendChild(time);
+      var text = document.createElement('p');
+      text.className = 'comment-text';
+      text.textContent = item.text || '';
+      body.appendChild(meta);
+      body.appendChild(text);
+      li.appendChild(img);
+      li.appendChild(body);
+      list.appendChild(li);
+    });
+    var empty = section.querySelector('[data-comments-empty]');
+    if (empty) empty.hidden = items.length > 0;
+    var count = section.querySelector('[data-comments-count]');
+    if (count) count.textContent = String(items.length);
+  }
+
+  function initCommentSection(section) {
+    if (section.getAttribute('data-bound') === '1') return;
+    section.setAttribute('data-bound', '1');
+    var slug = section.getAttribute('data-slug');
+    var form = section.querySelector('[data-comment-form]');
+    var input = section.querySelector('[data-comment-input]');
+    var submit = section.querySelector('.comment-submit');
+    var chars = section.querySelector('[data-comment-chars]');
+    var max = input ? (parseInt(input.getAttribute('maxlength'), 10) || 280) : 280;
+
+    function syncForm() {
+      if (!input) return;
+      var remaining = Math.max(0, max - input.value.length);
+      if (chars) {
+        chars.textContent = String(remaining);
+        chars.classList.toggle('is-near', remaining <= 20);
+      }
+      if (submit) submit.disabled = input.value.trim().length === 0;
+    }
+
+    if (input) {
+      input.addEventListener('input', function () {
+        if (input.value.length > max) input.value = input.value.slice(0, max);
+        syncForm();
+      });
+      input.addEventListener('keydown', function (ev) {
+        if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter' && input.value.trim() && form) {
+          ev.preventDefault();
+          if (form.requestSubmit) form.requestSubmit();
+          else form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+        }
+      });
+    }
+    if (form) {
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (!input || !slug) return;
+        var text = input.value.trim();
+        if (!text) return;
+        var items = slugComments(slug);
+        items.push({ id: 'c' + Date.now(), text: text, date: new Date().toISOString() });
+        setSlugComments(slug, items);
+        input.value = '';
+        syncForm();
+        renderComments(section);
+        refreshSlug(slug);
+        showToast('Reply posted');
+      });
+    }
+    renderComments(section);
+    syncForm();
+  }
+
+  function init() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tweet-actions]'), bindBar);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-comments]'), initCommentSection);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+
+</body>
+</html>

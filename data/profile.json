@@ -1,0 +1,9 @@
+{
+  "name": "Profile",
+  "slug": "profile",
+  "description": "Owner identity and site branding: name, handle, bio, avatar, banner image and banner text.",
+  "fields": ["name", "handle", "bio", "location", "website", "url", "joined", "born", "avatar", "logo", "banner_image", "banner_kicker", "banner_title", "banner_subtitle"],
+  "records": [
+    {"id": "profile_1", "name": "Gama Sibusiso", "handle": "hexaredecimal", "bio": "A programmer from the internet", "location": "Earth", "website": "", "url": "", "joined": "Joined October 2019", "born": "Born the 18th of September 2002", "avatar": "uploads/images/avatar.png", "logo": "uploads/images/logo.svg ", "banner_image": "uploads/images/banner.svg", "banner_kicker": "The personal blog of", "banner_title": "Hexaredecimal", "banner_subtitle": "Systems Programming, compilers and more"}
+  ]
+}

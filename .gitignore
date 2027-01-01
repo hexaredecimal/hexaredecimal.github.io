@@ -1,0 +1,12 @@
+
+<<<<<<< HEAD
+
+# WebComposer change log
+.uicomposer-changes.tsv
+=======
+# WebComposer change log
+.uicomposer-changes.tsv
+
+# Node tooling (highlight.js bundle is committed in assets/js/highlight.min.js)
+node_modules/
+>>>>>>> b791646 (Publish site update)

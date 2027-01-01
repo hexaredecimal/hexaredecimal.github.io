@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Cool abstract color study with layered panels and grid">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#243b6b"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7f5af0"/>
+      <stop offset="1" stop-color="#2cb67d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g opacity="0.2" stroke="#a7c4ff">
+    <path d="M80 135h1040M80 270h1040M80 405h1040M80 540h1040"/>
+    <path d="M200 80v520M400 80v520M600 80v520M800 80v520M1000 80v520"/>
+  </g>
+  <rect x="150" y="130" width="380" height="410" rx="40" fill="url(#panel)" transform="rotate(-8 340 335)"/>
+  <rect x="470" y="170" width="380" height="340" rx="40" fill="#ffe08a" opacity="0.94"/>
+  <circle cx="860" cy="250" r="120" fill="#3bb9e3"/>
+  <circle cx="900" cy="430" r="86" fill="#ff7a90"/>
+  <path d="M690 520h320" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+  <text x="70" y="625" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5" fill="#ffffff">SKETCH 02 · NIGHT PALETTE</text>
+</svg>

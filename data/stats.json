@@ -1,0 +1,11 @@
+{
+  "name": "Stats",
+  "slug": "stats",
+  "description": "Counters shown in the profile stats bar (the Posts counter is calculated automatically).",
+  "fields": ["label", "value"],
+  "records": [
+    {"id": "stat_1", "label": "Following", "value": "0"},
+    {"id": "stat_2", "label": "Followers", "value": "69420"},
+    {"id": "stat_3", "label": "Likes", "value": "12"}
+  ]
+}

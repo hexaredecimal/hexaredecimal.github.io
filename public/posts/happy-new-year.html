@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy New Year - Hexaredecimal</title>
+  <meta name="description" content="Happy New Year"/>
+  <link rel="icon" type="image/svg+xml" href="../uploads/images/logo.svg"/>
+<link rel="stylesheet" href="../assets/css/highlight.css"/>
+<link rel="stylesheet" href="../assets/css/site.css"/>
+<style>
+.tweet-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  width: calc(100% + 16px);
+  margin: 8px 0 0 -8px;
+}
+.tweet-actions .tw-act {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #657786;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.tweet-actions .tw-act svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: fill 0.15s ease, transform 0.15s ease;
+}
+.tweet-actions .tw-act:active svg { transform: scale(0.88); }
+.tweet-actions .tw-act:focus-visible { outline: 2px solid var(--accent, #3bb9e3); outline-offset: 1px; }
+.tweet-actions .tw-comment:hover,
+.tweet-actions .tw-share:hover,
+.tweet-actions .tw-share.is-active { color: var(--accent-strong, #1a91c9); background: rgba(59, 185, 227, 0.14); }
+.tweet-actions .tw-repost:hover { color: #17a673; background: rgba(23, 166, 115, 0.12); }
+.tweet-actions .tw-repost.is-active { color: #17a673; }
+.tweet-actions .tw-like:hover { color: #e0245e; background: rgba(224, 36, 94, 0.1); }
+.tweet-actions .tw-like.is-active { color: #e0245e; }
+.tweet-actions .tw-like.is-active svg { fill: currentColor; }
+.tweet-actions .tw-count {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.tweet-actions .tw-count[hidden] { display: none; }
+
+.tweet-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 1200;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #1f2326;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.24);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.tweet-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 820px) {
+  .tweet-toast { bottom: calc(74px + env(safe-area-inset-bottom)); }
+}
+
+</style>
+
+</head>
+<body class="page-post">
+  <header id="main-header">
+  <div class="container">
+    <nav aria-label="Primary">
+      <ul>
+        
+        <li><a href="../pages/home.html" target="_self"><img src="../uploads/images/home.svg" alt=""><span>Home</span></a></li>
+        
+        <li><a href="../pages/feed.html" target="_self"><img src="../uploads/images/feed.svg" alt=""><span>Feed</span></a></li>
+        
+        <li><a href="../index.html" target="_self"><img src="../uploads/images/profile.svg" alt=""><span>About</span></a></li>
+        
+      </ul>
+    </nav>
+    
+    <a class="brand" href="../index.html" aria-label="Gama Sibusiso profile"><img src="../uploads/images/logo.svg " alt="Logo"></a>
+    <div class="side">
+      <form class="search-form" action="../pages/feed.html" method="get" role="search">
+        <img class="search-icon" src="../uploads/images/search.svg" alt="">
+        <input type="search" name="q" placeholder="Search posts" aria-label="Search posts">
+        <button type="button" class="search-cancel">Cancel</button>
+      </form>
+      <a class="header-avatar" href="../index.html" aria-label="Open Gama Sibusiso's profile"><img src="../uploads/images/avatar.png" alt="Gama Sibusiso"></a>
+      <a class="btn-primary" href="../feed.xml">Subscribe</a>
+    </div>
+    
+  </div>
+</header>
+<nav class="mobile-tabbar" aria-label="App menu">
+  
+  <a href="../pages/home.html" target="_self"><span class="tab-icon" style="-webkit-mask-image: url('../uploads/images/home.svg'); mask-image: url('../uploads/images/home.svg')" aria-hidden="true"></span><span>Home</span></a>
+  
+  <button type="button" class="tabbar-search" aria-label="Search posts"><span class="tab-icon" style="-webkit-mask-image: url('../uploads/images/search.svg'); mask-image: url('../uploads/images/search.svg')" aria-hidden="true"></span><span>Search</span></button>
+  
+  
+  <a href="../pages/feed.html" target="_self"><span class="tab-icon" style="-webkit-mask-image: url('../uploads/images/feed.svg'); mask-image: url('../uploads/images/feed.svg')" aria-hidden="true"></span><span>Feed</span></a>
+  
+  
+  <a href="../index.html" target="_self"><span class="tab-icon" style="-webkit-mask-image: url('../uploads/images/profile.svg'); mask-image: url('../uploads/images/profile.svg')" aria-hidden="true"></span><span>About</span></a>
+  
+  
+</nav>
+
+  <div class="wrapper-content post-page">
+    <div class="container">
+      <aside class="profile">
+
+<img src="../uploads/images/avatar.png" class="avatar" alt="Gama Sibusiso">
+<h1>Gama Sibusiso</h1>
+<span class="handle">@hexaredecimal</span>
+<p class="bio">A programmer from the internet</p>
+<ul class="mobile-stats" aria-label="Profile stats">
+<li><strong>4</strong> Posts</li>
+
+<li><strong>0</strong> Following</li>
+
+<li><strong>69420</strong> Followers</li>
+
+<li><strong>12</strong> Likes</li>
+
+</ul>
+<ul class="list">
+<li><img src="../uploads/images/place.svg" alt="Location">Earth</li>
+
+<li><img src="../uploads/images/joined.svg" alt="Joined">Joined October 2019</li>
+<li><img src="../uploads/images/born.svg" alt="Born">Born the 18th of September 2002</li>
+</ul>
+<a class="view-profile" href="../index.html">View profile</a>
+<div class="widget topics">
+<strong><img src="../uploads/images/search.svg" alt="">Topics I write about</strong>
+<div class="chips">
+
+<span class="chip">Glang</span>
+
+<span class="chip">Compilers</span>
+
+<span class="chip">Web Development</span>
+
+<span class="chip">Golang</span>
+
+<span class="chip">WebComposer</span>
+
+</div>
+</div>
+<div class="widget images">
+<strong><img src="../uploads/images/images.svg" alt="">Photos and videos</strong>
+<ul>
+
+</ul>
+</div>
+
+</aside>
+
+      <main class="timeline post-article">
+        <article class="post-full">
+          <header class="post-full-head">
+            <span class="post-category">Articles</span>
+            <h1>Happy New Year</h1>
+            <div class="post-byline">
+              
+              <img src="../uploads/images/avatar.png" alt="Gama Sibusiso"/>
+              <div>
+                <strong>Gama Sibusiso</strong>
+                <span><time datetime="2027-01-01">Jan 1, 2027</time> · <a class="byline-handle" href="../index.html">@hexaredecimal</a></span>
+              </div>
+              
+            </div>
+          </header>
+          <div class="post-content"><p>Its a new day, in a new year and I am writing this intoxicated as f**ck. People usually write resolutions for the  year ahead. Well, I'm person and here are my resolutions:</p>
+<ul>
+<li>Land customers for Solaris Software</li>
+<li>Make R100K</li>
+<li>Buy a cheap second hand car [Please god, I pray so hard]</li>
+<li>Build your small house</li>
+<li>Get a permanent girlfriend</li>
+<li>Glang becomes a self hosted compiler.</li>
+</ul>
+<p>I hope these are not too crazy. They are archivable with luck and skill, and I fully belive that 2027 has way more instore for me that I expect. I hope the first one to actually manifest is the "permanent girlfriend". I long for change, not change from within, I have done that. I belive I need to learn more about love and fully emerse myself in an externally influenced experience.</p>
+<p>I have dated a few women here and there but I always get bored, or maybe a little bit too impatient. 95% of the time I simply termate my relations with them for dumb reasons. This time I would like to resolve issues instead of a termination. I would like to finish a milestone with the person of my heart's content. I love for them to be embedded into my life and become the center of everything. Is this too crazy for a 25 year old?</p>
+<p>Crazy or not, this year is my year! I'm coming for this list.</p></div>
+          <div class="post-actions"><div class="tweet-actions" data-tweet-actions data-slug="happy-new-year" data-title="Happy New Year">
+  <a class="tw-act tw-comment" href="#comments" aria-label="Comment on Happy New Year">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span class="tw-count" data-count="comments" hidden>0</span>
+  </a>
+  <button type="button" class="tw-act tw-repost" data-action="repost" aria-pressed="false" aria-label="Repost">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+    <span class="tw-count" data-count="reposts" hidden>0</span>
+  </button>
+  <button type="button" class="tw-act tw-like" data-action="like" aria-pressed="false" aria-label="Like">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <span class="tw-count" data-count="likes" hidden>0</span>
+  </button>
+  <button type="button" class="tw-act tw-share" data-action="share" aria-label="Share post">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+  </button>
+</div>
+</div>
+          <footer class="post-full-foot">
+            <a class="back-link" href="../pages/feed.html">&larr; Back to the feed</a>
+            <div class="post-tags"><span class="chip">newyear</span></div>
+          </footer>
+          
+          <section class="post-comments" id="comments" data-comments data-slug="happy-new-year" data-avatar="../uploads/images/avatar.png" data-name="Gama Sibusiso" data-handle="hexaredecimal" aria-labelledby="comments-title">
+            <div class="comments-head">
+              <h2 id="comments-title">Comments</h2>
+              <span class="comments-count" data-comments-count>0</span>
+            </div>
+            <p class="comments-empty" data-comments-empty>No comments yet. Be the first to reply.</p>
+            <ul class="comment-list" data-comment-list></ul>
+            <form class="comment-form" data-comment-form>
+              <img class="comment-form-avatar" src="../uploads/images/avatar.png" alt="">
+              <div class="comment-form-field">
+                <textarea rows="2" maxlength="280" placeholder="Post your reply" aria-label="Write a comment" data-comment-input required></textarea>
+                <div class="comment-form-foot">
+                  <span class="comment-chars" data-comment-chars>280</span>
+                  <button type="submit" class="btn-primary comment-submit" disabled>Reply</button>
+                </div>
+              </div>
+            </form>
+            <p class="comments-note">Comments are saved in this browser.</p>
+          </section>
+          
+        </article>
+      </main>
+      <aside class="widgets">
+
+
+<div class="widget follow">
+<div class="title"><strong>Recommended reads</strong><a href="../pages/feed.html">View all</a></div>
+<ul>
+
+<li>
+<div class="profile">
+<span class="monogram" aria-hidden="true">r/PL</span>
+<div class="info">
+<strong>r/Programming Languages <span>Programming languages</span></strong>
+<a class="btn-small" href="https://www.reddit.com/r/ProgrammingLanguages/" target="_blank" rel="noopener">Visit</a>
+</div>
+</div>
+</li>
+
+<li>
+<div class="profile">
+<span class="monogram" aria-hidden="true">PROG</span>
+<div class="info">
+<strong>r/Programming <span>Programming</span></strong>
+<a class="btn-small" href="https://www.reddit.com/r/Programming/" target="_blank" rel="noopener">Visit</a>
+</div>
+</div>
+</li>
+
+<li>
+<div class="profile">
+<span class="monogram" aria-hidden="true">COMP</span>
+<div class="info">
+<strong>r/Compilers <span>Compilers</span></strong>
+<a class="btn-small" href="https://www.reddit.com/r/Compilers" target="_blank" rel="noopener">Visit</a>
+</div>
+</div>
+</li>
+
+<li>
+<div class="profile">
+<span class="monogram" aria-hidden="true">CPP</span>
+<div class="info">
+<strong>r/C++ <span>C++</span></strong>
+<a class="btn-small" href="https://www.reddit.com/r/CPP" target="_blank" rel="noopener">Visit</a>
+</div>
+</div>
+</li>
+
+<li>
+<div class="profile">
+<span class="monogram" aria-hidden="true">HEX</span>
+<div class="info">
+<strong>hexaredecimal@github.com <span>hexaredecimal</span></strong>
+<a class="btn-small" href="https://github.com/hexaredecimal" target="_blank" rel="noopener">Visit</a>
+</div>
+</div>
+</li>
+
+</ul>
+</div>
+
+
+
+
+
+<div class="widget subscribe-widget">
+<div class="title"><strong>Stay in the loop</strong></div>
+<p>New posts land in the RSS feed first. Grab the feed and read on your terms.</p>
+<a class="btn-primary btn-wide" href="../feed.xml">Subscribe via RSS</a>
+</div>
+
+
+</aside>
+
+    </div>
+  </div>
+  <footer id="site-footer">
+  <div class="container">
+    <p>&copy; Gama Sibusiso &middot; Built with WebComposer</p>
+    <ul>
+      
+      <li><a href="../index.html" target="_self">Profile</a></li>
+      
+      <li><a href="../pages/feed.html" target="_self">Feed</a></li>
+      
+      <li><a href="../feed.xml" target="_self">RSS</a></li>
+      
+      <li><a href="https://github.com/hexaredecimal/" target="_blank" rel="noopener">GitHub</a></li>
+      
+    </ul>
+  </div>
+</footer>
+
+  <script src="../assets/js/highlight.min.js"></script>
+<script src="../assets/js/code-highlight.js"></script>
+<script src="../assets/js/site.js"></script>
+<script>
+
+(function () {
+var INTERACTIONS_KEY = '\x74\x77\x69\x74\x74\x65\x72\x2D\x70\x72\x6F\x66\x69\x6C\x65\x3A\x69\x6E\x74\x65\x72\x61\x63\x74\x69\x6F\x6E\x73';
+var COMMENTS_KEY = '\x74\x77\x69\x74\x74\x65\x72\x2D\x70\x72\x6F\x66\x69\x6C\x65\x3A\x63\x6F\x6D\x6D\x65\x6E\x74\x73';
+function readStore(key, fallback) {
+try {
+var raw = window.localStorage.getItem(key);
+if (!raw) return fallback;
+var parsed = JSON.parse(raw);
+return parsed && typeof parsed === '\x6F\x62\x6A\x65\x63\x74' ? parsed : fallback;
+} catch (err) {
+return fallback;
+}
+}
+function writeStore(key, value) {
+try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (err) {   }
+}
+function slugState(slug) {
+var all = readStore(INTERACTIONS_KEY, {});
+var state = all[slug];
+return {
+liked: !!(state && state.liked),
+reposted: !!(state && state.reposted)
+};
+}
+function setSlugState(slug, state) {
+var all = readStore(INTERACTIONS_KEY, {});
+all[slug] = { liked: !!state.liked, reposted: !!state.reposted };
+writeStore(INTERACTIONS_KEY, all);
+}
+function slugComments(slug) {
+var all = readStore(COMMENTS_KEY, {});
+var list = all[slug];
+return Array.isArray(list) ? list : [];
+}
+function setSlugComments(slug, list) {
+var all = readStore(COMMENTS_KEY, {});
+all[slug] = list;
+writeStore(COMMENTS_KEY, all);
+}
+function setCount(bar, name, value) {
+var el = bar.querySelector('\x5B\x64\x61\x74\x61\x2D\x63\x6F\x75\x6E\x74\x3D\x22' + name + '\x22\x5D');
+if (!el) return;
+el.textContent = String(value);
+el.hidden = !(value > 0x0);
+}
+function updateBar(bar) {
+var slug = bar.getAttribute('\x64\x61\x74\x61\x2D\x73\x6C\x75\x67');
+if (!slug) return;
+var state = slugState(slug);
+var commentCount = slugComments(slug).length;
+var likeBtn = bar.querySelector('\x5B\x64\x61\x74\x61\x2D\x61\x63\x74\x69\x6F\x6E\x3D\x22\x6C\x69\x6B\x65\x22\x5D');
+var repostBtn = bar.querySelector('\x5B\x64\x61\x74\x61\x2D\x61\x63\x74\x69\x6F\x6E\x3D\x22\x72\x65\x70\x6F\x73\x74\x22\x5D');
+if (likeBtn) {
+likeBtn.classList.toggle('\x69\x73\x2D\x61\x63\x74\x69\x76\x65', state.liked);
+likeBtn.setAttribute('\x61\x72\x69\x61\x2D\x70\x72\x65\x73\x73\x65\x64', state.liked ? '\x74\x72\x75\x65' : '\x66\x61\x6C\x73\x65');
+}
+if (repostBtn) {
+repostBtn.classList.toggle('\x69\x73\x2D\x61\x63\x74\x69\x76\x65', state.reposted);
+repostBtn.setAttribute('\x61\x72\x69\x61\x2D\x70\x72\x65\x73\x73\x65\x64', state.reposted ? '\x74\x72\x75\x65' : '\x66\x61\x6C\x73\x65');
+}
+setCount(bar, '\x63\x6F\x6D\x6D\x65\x6E\x74\x73', commentCount);
+setCount(bar, '\x72\x65\x70\x6F\x73\x74\x73', state.reposted ? 0x1 : 0x0);
+setCount(bar, '\x6C\x69\x6B\x65\x73', state.liked ? 0x1 : 0x0);
+}
+function refreshSlug(slug) {
+var bars = document.querySelectorAll('\x5B\x64\x61\x74\x61\x2D\x74\x77\x65\x65\x74\x2D\x61\x63\x74\x69\x6F\x6E\x73\x5D');
+Array.prototype.forEach.call(bars, function (bar) {
+if (bar.getAttribute('\x64\x61\x74\x61\x2D\x73\x6C\x75\x67') === slug) updateBar(bar);
+});
+}
+var toastEl = null;
+var toastTimer = null;
+function showToast(message) {
+if (!toastEl) {
+toastEl = document.createElement('\x64\x69\x76');
+toastEl.className = '\x74\x77\x65\x65\x74\x2D\x74\x6F\x61\x73\x74';
+toastEl.setAttribute('\x72\x6F\x6C\x65', '\x73\x74\x61\x74\x75\x73');
+toastEl.setAttribute('\x61\x72\x69\x61\x2D\x6C\x69\x76\x65', '\x70\x6F\x6C\x69\x74\x65');
+document.body.appendChild(toastEl);
+}
+toastEl.textContent = message;
+toastEl.classList.add('\x69\x73\x2D\x76\x69\x73\x69\x62\x6C\x65');
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function () { toastEl.classList.remove('\x69\x73\x2D\x76\x69\x73\x69\x62\x6C\x65'); }, 0x960);
+}
+function legacyCopy(text) {
+try {
+var ta = document.createElement('\x74\x65\x78\x74\x61\x72\x65\x61');
+ta.value = text;
+ta.setAttribute('\x72\x65\x61\x64\x6F\x6E\x6C\x79', '');
+ta.style.position = '\x66\x69\x78\x65\x64';
+ta.style.top = '\x2D\x31\x30\x30\x30\x70\x78';
+ta.style.opacity = '\x30';
+document.body.appendChild(ta);
+ta.select();
+var ok = document.execCommand('\x63\x6F\x70\x79');
+document.body.removeChild(ta);
+return ok;
+} catch (err) {
+return false;
+}
+}
+function copyText(text) {
+if (navigator.clipboard && typeof navigator.clipboard.writeText === '\x66\x75\x6E\x63\x74\x69\x6F\x6E') {
+return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+}
+return Promise.resolve(legacyCopy(text));
+}
+function shareUrl(bar) {
+var postUrl = bar.getAttribute('\x64\x61\x74\x61\x2D\x70\x6F\x73\x74\x2D\x75\x72\x6C');
+if (postUrl) {
+try { return new URL(postUrl, window.location.href).href; } catch (err) { return postUrl; }
+}
+return window.location.href.split('\x23')[0x0];
+}
+function handleShare(bar, btn) {
+var url = shareUrl(bar);
+var title = bar.getAttribute('\x64\x61\x74\x61\x2D\x74\x69\x74\x6C\x65') || document.title;
+var ua = navigator.userAgent || '';
+if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) && typeof navigator.share === '\x66\x75\x6E\x63\x74\x69\x6F\x6E') {
+try {
+var result = navigator.share({ title: title, url: url });
+if (result && typeof result.catch === '\x66\x75\x6E\x63\x74\x69\x6F\x6E') result.catch(function () {});
+} catch (err) {   }
+return;
+}
+copyText(url).then(function (ok) {
+showToast(ok ? '\x4C\x69\x6E\x6B\x20\x63\x6F\x70\x69\x65\x64\x20\x74\x6F\x20\x63\x6C\x69\x70\x62\x6F\x61\x72\x64' : url);
+if (ok) {
+btn.classList.add('\x69\x73\x2D\x61\x63\x74\x69\x76\x65');
+setTimeout(function () { btn.classList.remove('\x69\x73\x2D\x61\x63\x74\x69\x76\x65'); }, 0x384);
+}
+});
+}
+function focusCommentInput(section) {
+var input = section.querySelector('\x5B\x64\x61\x74\x61\x2D\x63\x6F\x6D\x6D\x65\x6E\x74\x2D\x69\x6E\x70\x75\x74\x5D');
+if (!input) return;
+setTimeout(function () {
+try { input.focus({ preventScroll: true }); } catch (err) { input.focus(); }
+}, 0x104);
+}
+function findAction(target) {
+var node = target;
+while (node && node !== document) {
+if (node.getAttribute && node.getAttribute('\x64\x61\x74\x61\x2D\x61\x63\x74\x69\x6F\x6E')) return node;
+node = node.parentNode;
+}
+return null;
+}
+function bindBar(bar) {
+if (bar.getAttribute('\x64\x61\x74\x61\x2D\x62\x6F\x75\x6E\x64') === '\x31') return;
+bar.setAttribute('\x64\x61\x74\x61\x2D\x62\x6F\x75\x6E\x64', '\x31');
+updateBar(bar);
+bar.addEventListener('\x63\x6C\x69\x63\x6B', function (ev) {
+var btn = findAction(ev.target);
+if (!btn || !bar.contains(btn)) return;
+var action = btn.getAttribute('\x64\x61\x74\x61\x2D\x61\x63\x74\x69\x6F\x6E');
+var slug = bar.getAttribute('\x64\x61\x74\x61\x2D\x73\x6C\x75\x67');
+if (!slug) return;
+if (action === '\x6C\x69\x6B\x65' || action === '\x72\x65\x70\x6F\x73\x74') {
+ev.preventDefault();
+var state = slugState(slug);
+if (action === '\x6C\x69\x6B\x65') state.liked = !state.liked;
+else state.reposted = !state.reposted;
+setSlugState(slug, state);
+refreshSlug(slug);
+} else if (action === '\x73\x68\x61\x72\x65') {
+ev.preventDefault();
+handleShare(bar, btn);
+}
+});
+var commentLink = bar.querySelector('\x2E\x74\x77\x2D\x63\x6F\x6D\x6D\x65\x6E\x74');
+if (commentLink) {
+commentLink.addEventListener('\x63\x6C\x69\x63\x6B', function (ev) {
+var href = commentLink.getAttribute('\x68\x72\x65\x66') || '';
+if (href.charAt(0x0) !== '\x23') return;
+var section = document.getElementById('\x63\x6F\x6D\x6D\x65\x6E\x74\x73');
+if (!section) return;
+ev.preventDefault();
+if (section.scrollIntoView) section.scrollIntoView({ behavior: '\x73\x6D\x6F\x6F\x74\x68', block: '\x73\x74\x61\x72\x74' });
+else section.scrollIntoView();
+focusCommentInput(section);
+});
+}
+}
+function formatWhen(iso) {
+var d = iso ? new Date(iso) : new Date();
+if (isNaN(d.getTime())) return '';
+var diff = Date.now() - d.getTime();
+if (diff >= 0x0 && diff < 0xea60) return '\x4A\x75\x73\x74\x20\x6E\x6F\x77';
+if (diff >= 0x0 && diff < 0x36ee80) return Math.floor(diff / 0xea60) + '\x6D';
+if (diff >= 0x0 && diff < 0x5265c00) return Math.floor(diff / 0x36ee80) + '\x68';
+try {
+return d.toLocaleDateString(undefined, { month: '\x73\x68\x6F\x72\x74', day: '\x6E\x75\x6D\x65\x72\x69\x63', year: '\x6E\x75\x6D\x65\x72\x69\x63' });
+} catch (err) {
+return d.toDateString();
+}
+}
+function renderComments(section) {
+var slug = section.getAttribute('\x64\x61\x74\x61\x2D\x73\x6C\x75\x67');
+var list = section.querySelector('\x5B\x64\x61\x74\x61\x2D\x63\x6F\x6D\x6D\x65\x6E\x74\x2D\x6C\x69\x73\x74\x5D');
+if (!list) return;
+var items = slugComments(slug);
+var name = section.getAttribute('\x64\x61\x74\x61\x2D\x6E\x61\x6D\x65') || '';
+var handle = section.getAttribute('\x64\x61\x74\x61\x2D\x68\x61\x6E\x64\x6C\x65') || '';
+var avatar = section.getAttribute('\x64\x61\x74\x61\x2D\x61\x76\x61\x74\x61\x72') || '';
+list.textContent = '';
+items.forEach(function (item) {
+var li = document.createElement('\x6C\x69');
+li.className = '\x63\x6F\x6D\x6D\x65\x6E\x74\x2D\x69\x74\x65\x6D';
+var img = document.createElement('\x69\x6D\x67');
+img.className = '\x63\x6F\x6D\x6D\x65\x6E\x74\x2D\x61\x76\x61\x74\x61\x72';
+img.src = avatar;
+img.alt = '';
+img.loading = '\x6C\x61\x7A\x79';
+var body = document.createElement('\x64\x69\x76');
+body.className = '\x63\x6F\x6D\x6D\x65\x6E\x74\x2D\x62\x6F\x64\x79';
+var meta = document.createElement('\x64\x69\x76');
+meta.className = '\x63\x6F\x6D\x6D\x65\x6E\x74\x2D\x6D\x65\x74\x61';
+var author = document.createElement('\x73\x74\x72\x6F\x6E\x67');
+author.textContent = name;
+meta.appendChild(author);
+if (handle) {
+var handleEl = document.createElement('\x73\x70\x61\x6E');
+handleEl.textContent = '\x40' + handle;
+meta.appendChild(handleEl);
+}
+var time = document.createElement('\x74\x69\x6D\x65');
+time.setAttribute('\x64\x61\x74\x65\x74\x69\x6D\x65', item.date || '');
+time.textContent = formatWhen(item.date);
+meta.appendChild(time);
+var text = document.createElement('\x70');
+text.className = '\x63\x6F\x6D\x6D\x65\x6E\x74\x2D\x74\x65\x78\x74';
+text.textContent = item.text || '';
+body.appendChild(meta);
+body.appendChild(text);
+li.appendChild(img);
+li.appendChild(body);
+list.appendChild(li);
+});
+var empty = section.querySelector('\x5B\x64\x61\x74\x61\x2D\x63\x6F\x6D\x6D\x65\x6E\x74\x73\x2D\x65\x6D\x70\x74\x79\x5D');
+if (empty) empty.hidden = items.length > 0x0;
+var count = section.querySelector('\x5B\x64\x61\x74\x61\x2D\x63\x6F\x6D\x6D\x65\x6E\x74\x73\x2D\x63\x6F\x75\x6E\x74\x5D');
+if (count) count.textContent = String(items.length);
+}
+function initCommentSection(section) {
+if (section.getAttribute('\x64\x61\x74\x61\x2D\x62\x6F\x75\x6E\x64') === '\x31') return;
+section.setAttribute('\x64\x61\x74\x61\x2D\x62\x6F\x75\x6E\x64', '\x31');
+var slug = section.getAttribute('\x64\x61\x74\x61\x2D\x73\x6C\x75\x67');
+var form = section.querySelector('\x5B\x64\x61\x74\x61\x2D\x63\x6F\x6D\x6D\x65\x6E\x74\x2D\x66\x6F\x72\x6D\x5D');
+var input = section.querySelector('\x5B\x64\x61\x74\x61\x2D\x63\x6F\x6D\x6D\x65\x6E\x74\x2D\x69\x6E\x70\x75\x74\x5D');
+var submit = section.querySelector('\x2E\x63\x6F\x6D\x6D\x65\x6E\x74\x2D\x73\x75\x62\x6D\x69\x74');
+var chars = section.querySelector('\x5B\x64\x61\x74\x61\x2D\x63\x6F\x6D\x6D\x65\x6E\x74\x2D\x63\x68\x61\x72\x73\x5D');
+var max = input ? (parseInt(input.getAttribute('\x6D\x61\x78\x6C\x65\x6E\x67\x74\x68'), 0xa) || 0x118) : 0x118;
+function syncForm() {
+if (!input) return;
+var remaining = Math.max(0x0, max - input.value.length);
+if (chars) {
+chars.textContent = String(remaining);
+chars.classList.toggle('\x69\x73\x2D\x6E\x65\x61\x72', remaining <= 0x14);
+}
+if (submit) submit.disabled = input.value.trim().length === 0x0;
+}
+if (input) {
+input.addEventListener('\x69\x6E\x70\x75\x74', function () {
+if (input.value.length > max) input.value = input.value.slice(0x0, max);
+syncForm();
+});
+input.addEventListener('\x6B\x65\x79\x64\x6F\x77\x6E', function (ev) {
+if ((ev.ctrlKey || ev.metaKey) && ev.key === '\x45\x6E\x74\x65\x72' && input.value.trim() && form) {
+ev.preventDefault();
+if (form.requestSubmit) form.requestSubmit();
+else form.dispatchEvent(new Event('\x73\x75\x62\x6D\x69\x74', { cancelable: true, bubbles: true }));
+}
+});
+}
+if (form) {
+form.addEventListener('\x73\x75\x62\x6D\x69\x74', function (ev) {
+ev.preventDefault();
+if (!input || !slug) return;
+var text = input.value.trim();
+if (!text) return;
+var items = slugComments(slug);
+items.push({ id: '\x63' + Date.now(), text: text, date: new Date().toISOString() });
+setSlugComments(slug, items);
+input.value = '';
+syncForm();
+renderComments(section);
+refreshSlug(slug);
+showToast('\x52\x65\x70\x6C\x79\x20\x70\x6F\x73\x74\x65\x64');
+});
+}
+renderComments(section);
+syncForm();
+}
+function init() {
+Array.prototype.forEach.call(document.querySelectorAll('\x5B\x64\x61\x74\x61\x2D\x74\x77\x65\x65\x74\x2D\x61\x63\x74\x69\x6F\x6E\x73\x5D'), bindBar);
+Array.prototype.forEach.call(document.querySelectorAll('\x5B\x64\x61\x74\x61\x2D\x63\x6F\x6D\x6D\x65\x6E\x74\x73\x5D'), initCommentSection);
+}
+if (document.readyState === '\x6C\x6F\x61\x64\x69\x6E\x67') document.addEventListener('\x44\x4F\x4D\x43\x6F\x6E\x74\x65\x6E\x74\x4C\x6F\x61\x64\x65\x64', init);
+else init();
+})();
+
+</script>
+
+</body>
+</html>

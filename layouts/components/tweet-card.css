@@ -1,0 +1,35 @@
+.tweets { list-style: none; margin: 0; padding: 0; }
+.tweet { display: flex; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #e6ecf0; }
+.tweet:last-child { border-bottom: 0; }
+.tweet-avatar { width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0; display: block; background: #d0d5d9; object-fit: cover; }
+.tweet .info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tweet-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px; font-size: 13px; color: #657786; }
+.tweet-author { color: #1f2326; text-decoration: none; font-size: 14px; }
+.tweet-author strong { font-weight: 700; }
+.tweet-author:hover { color: #1a91c9; }
+.tweet-handle, .tweet-date { color: #657786; font-size: 13px; }
+.tweet-title { margin: 4px 0 0; font-size: 16px; line-height: 1.35; font-weight: 700; }
+.tweet-title a { color: #1f2326; text-decoration: none; }
+.tweet-title a:hover { color: #1a91c9; }
+.tweet-text { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #1f2326; display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.tweet-media { margin-top: 10px; display: grid; gap: 8px; }
+.tweet-media[hidden] { display: none; }
+.tweet-media.is-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tweet-media figure { margin: 0; min-width: 0; }
+.tweet-media > img, .tweet-media > video, .tweet-media > figure img, .tweet-media > figure video { display: block; width: 100%; max-height: 300px; object-fit: cover; border-radius: 12px; border: 1px solid #e6ecf0; background: #f5f8fa; }
+.tweet-media.is-grid > img, .tweet-media.is-grid > figure img { height: 140px; }
+.tweet-media > video { background: #07131f; }
+.tweet-media > audio { width: 100%; }
+.tweet-media figcaption { margin-top: 5px; font-size: 12px; color: #657786; }
+.tweet .actions { display: flex; align-items: center; gap: 16px; margin-top: 11px; }
+.tweet .actions .action-read { display: inline-flex; align-items: center; gap: 6px; color: #657786; font-size: 12px; font-weight: 700; text-decoration: none; }
+.tweet .actions .action-read:hover { color: #3bb9e3; }
+.tweet .actions img { width: 16px; height: 16px; display: block; }
+.tweet-category { margin-left: auto; padding: 3px 10px; border-radius: 999px; background: #eaf6fc; color: #1a7ea8; font-size: 11px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.empty-state { padding: 28px 16px; color: #657786; font-size: 14px; text-align: center; list-style: none; }
+@media (max-width: 520px) {
+  .tweet { padding: 12px; gap: 10px; }
+  .tweet-avatar { width: 40px; height: 40px; }
+  .tweet-title { font-size: 15px; }
+  .tweet-media.is-grid img { height: 110px; }
+}

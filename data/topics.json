@@ -1,0 +1,13 @@
+{
+  "name": "Topics",
+  "slug": "topics",
+  "description": "Topic chips shown in the profile sidebar.",
+  "fields": ["name"],
+  "records": [
+    {"id": "topics_1", "name": "Glang"},
+    {"id": "topics_2", "name": "Compilers"},
+    {"id": "topics_3", "name": "Web Development"},
+    {"id": "topics_4", "name": "Golang"},
+    {"id": "topics_5", "name": "WebComposer"}
+  ]
+}

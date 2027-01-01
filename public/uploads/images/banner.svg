@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" width="1600" height="520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Blue abstract banner with floating interface cards">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#33aadd"/>
+      <stop offset="0.5" stop-color="#1b86bf"/>
+      <stop offset="1" stop-color="#0e4d77"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.1" r="0.6">
+      <stop offset="0" stop-color="#9fe4ff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#9fe4ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.05" cy="1" r="0.55">
+      <stop offset="0" stop-color="#052a44" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#052a44" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#ffffff" fill-opacity="0.12"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#04243b" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="520" fill="url(#bg)"/>
+  <rect width="1600" height="520" fill="url(#dots)"/>
+  <rect width="1600" height="520" fill="url(#glow)"/>
+  <rect width="1600" height="520" fill="url(#glow2)"/>
+  <circle cx="1430" cy="40" r="250" fill="#ffffff" fill-opacity="0.07"/>
+  <circle cx="1490" cy="70" r="160" fill="#ffffff" fill-opacity="0.08"/>
+  <path d="M0 420 C 300 330, 540 470, 840 380 S 1340 320, 1600 420 L1600 520 L0 520 Z" fill="#0a3a5c" fill-opacity="0.32"/>
+  <path d="M0 468 C 320 400, 600 500, 900 440 S 1400 400, 1600 460 L1600 520 L0 520 Z" fill="#072c47" fill-opacity="0.35"/>
+  <g filter="url(#soft)" opacity="0.9">
+    <g transform="translate(96 146) rotate(-7 130 88)">
+      <rect width="260" height="176" rx="26" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.3"/>
+      <circle cx="44" cy="44" r="18" fill="#ffffff" fill-opacity="0.35"/>
+      <rect x="76" y="33" width="132" height="12" rx="6" fill="#ffffff" fill-opacity="0.45"/>
+      <rect x="76" y="53" width="84" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.28"/>
+      <rect x="28" y="92" width="204" height="11" rx="5.5" fill="#ffffff" fill-opacity="0.3"/>
+      <rect x="28" y="114" width="164" height="11" rx="5.5" fill="#ffffff" fill-opacity="0.22"/>
+      <rect x="28" y="138" width="86" height="24" rx="12" fill="#7fd7ff" fill-opacity="0.6"/>
+    </g>
+    <g transform="translate(1244 208) rotate(6 140 96)">
+      <rect width="280" height="192" rx="26" fill="#ffffff" fill-opacity="0.13" stroke="#ffffff" stroke-opacity="0.28"/>
+      <rect x="30" y="34" width="150" height="14" rx="7" fill="#ffffff" fill-opacity="0.45"/>
+      <rect x="30" y="62" width="218" height="10" rx="5" fill="#ffffff" fill-opacity="0.28"/>
+      <rect x="30" y="84" width="186" height="10" rx="5" fill="#ffffff" fill-opacity="0.22"/>
+      <rect x="30" y="106" width="204" height="10" rx="5" fill="#ffffff" fill-opacity="0.22"/>
+      <rect x="30" y="138" width="96" height="30" rx="15" fill="#ffffff" fill-opacity="0.5"/>
+      <rect x="138" y="138" width="76" height="30" rx="15" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2">
+    <circle cx="1150" cy="120" r="70"/>
+    <circle cx="430" cy="450" r="54"/>
+    <path d="M1160 250 C 1220 210, 1260 260, 1310 220"/>
+  </g>
+</svg>

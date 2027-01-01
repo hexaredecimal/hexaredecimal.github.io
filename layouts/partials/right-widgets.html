@@ -1,0 +1,29 @@
+<aside class="widgets">
+{{ for widget in collections.widgets }}
+{{ if widget.slot == "recommended" }}
+<div class="widget follow">
+<div class="title"><strong>{{ widget.title }}</strong>{{ if widget.more_label }}<a href="{{ widget.href }}">{{ widget.more_label }}</a>{{ end }}</div>
+<ul>
+{{ for site in collections.recommended }}
+<li>
+<div class="profile">
+<span class="monogram" aria-hidden="true">{{ site.initial }}</span>
+<div class="info">
+<strong>{{ site.name }} <span>{{ site.handle }}</span></strong>
+<a class="btn-small" href="{{ site.url }}" target="_blank" rel="noopener">{{ widget.action_label }}</a>
+</div>
+</div>
+</li>
+{{ end }}
+</ul>
+</div>
+{{ end }}
+{{ if widget.slot == "subscribe" }}
+<div class="widget subscribe-widget">
+<div class="title"><strong>{{ widget.title }}</strong></div>
+{{ if widget.text }}<p>{{ widget.text }}</p>{{ end }}
+<a class="btn-primary btn-wide" href="{{ widget.href }}">{{ widget.action_label }}</a>
+</div>
+{{ end }}
+{{ end }}
+</aside>
